@@ -1,6 +1,4 @@
-from helper import view_students
 from data import students
-#from operations import add_student, search_student, update_student, delete_student
 import operations as o
 
 
@@ -8,11 +6,11 @@ import operations as o
 
 def main():
     while True:
-        choice = input("Enter your choice (1-6): ")
+        choice = input("Choose a number between 1-6: ")
         if choice == '1':
             o.add_student()
         elif choice == '2':
-            view_students(students)
+            o.view_students(students)
         elif choice == '3':
             o.search_student(students)
         elif choice == '4':
@@ -23,7 +21,7 @@ def main():
             print("Exiting the program.")
             break
         else:
-            print("Invalid choice. Please try again.")
+            print("Invalid input. Please try again between 1-6.")
 
 
 if __name__ == "__main__":

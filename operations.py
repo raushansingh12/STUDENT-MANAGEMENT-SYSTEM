@@ -1,8 +1,7 @@
-from helper import find_student
+from helper import find_student,get_valid_student_age,get_valid_student_marks
 from data import students
 
-def add_student():
-#   student_id      = len(students) + 1
+def add_student(): 
     if len(students) == 0:
         student_id = 1
     else:
@@ -10,9 +9,9 @@ def add_student():
         student_id=Last_student_added["id"]+1
 
     student_name    = input("Enter student name: ")
-    student_age     = int(input("Enter student age: "))
+    student_age     = get_valid_student_age()
     student_city    = input("Enter student city: ")
-    student_marks   = float(input("Enter student marks: "))
+    student_marks   = get_valid_student_marks()
     students.append({"id": student_id, 
                      "name": student_name, 
                      "age": student_age, 
@@ -58,3 +57,31 @@ def delete_student(students):
         print("Student deleted successfully!")
     else:
         print(f"No records found for student ID: {student_id}")
+
+def view_students(students, student_ID=None): 
+    student = find_student(students, student_ID)
+    if not students:
+        print("STUDENT RECORDS NOT FOUND!")
+    else:
+        print("=" * 15)
+        print("STUDENT RECORDS")
+        print("=" * 15)
+        for i, student in enumerate(students, start=1):
+            print(f"Student ID   : {student['id']}")
+            print(f"Student Name : {student['name']}")
+            print(f"Student Age  : {student['age']}")
+            print(f"City         : {student['city']}")
+            print(f"Marks        : {student['marks']}")
+            print("-" * 40)
+
+def sort_students(students):
+    while True:
+        try:
+            sorted_students = sorted(students, key=lambda student: student["id","name","marks","age","city"])
+        except:
+            if not students:
+                print("No students to sort.")
+        return
+
+
+       
