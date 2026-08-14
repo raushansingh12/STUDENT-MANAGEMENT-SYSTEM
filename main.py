@@ -2,11 +2,9 @@ from data import students
 import operations as o
 
 
-
-
 def main():
     while True:
-        choice = input("Choose a number between 1-6: ")
+        choice = input("Choose a number between 1-7: ")
         if choice == '1':
             o.add_student()
         elif choice == '2':
@@ -18,10 +16,12 @@ def main():
         elif choice == '5':
             o.delete_student(students)
         elif choice == '6':
+            o.sort_students(students)
+        elif choice == "7":
             print("Exiting the program.")
             break
         else:
-            print("Invalid input. Please try again between 1-6.")
+            print("Invalid input, Please try again between 1-7.")
 
 
 if __name__ == "__main__":
@@ -35,7 +35,8 @@ if __name__ == "__main__":
     3 Search Student
     4 Update Student
     5 Delete Student
-    6 Exit
+    6 Sort Student
+    7 Exit
     """)
 
     main()

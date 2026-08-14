@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "name": "rahul",
+        "age": 23,
+        "city": "pune",
+        "marks": 98.0
+    },
+    {
+        "id": 2,
+        "name": "raj",
+        "age": 32,
+        "city": "banglore",
+        "marks": 89.0
+    },
+    {
+        "id": 3,
+        "name": "raushan",
+        "age": 32,
+        "city": "pune",
+        "marks": 87.0
+    }
+]

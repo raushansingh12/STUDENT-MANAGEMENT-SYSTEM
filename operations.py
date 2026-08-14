@@ -1,5 +1,6 @@
-from helper import find_student,get_valid_student_age,get_valid_student_marks
+from helper import find_student,get_valid_student_age, get_valid_student_marks,print_student
 from data import students
+from data import students, save_students
 
 def add_student(): 
     if len(students) == 0:
@@ -16,9 +17,19 @@ def add_student():
                      "name": student_name, 
                      "age": student_age, 
                      "city": student_city, "marks": student_marks})
+    
+    new_student = {
+        "id": student_id,
+        "name": student_name,
+        "age": student_age,
+        "city": student_city,
+        "marks": student_marks
+    }
+
+    students.append(new_student)
+    save_students(students)
+
     print(f"Student {student_name} added successfully!")
-
-
 
 def search_student(students):
     student_id = input("Enter Student ID: ")
@@ -27,12 +38,8 @@ def search_student(students):
         print("=" * 15)
         print("SEARCH RESULTS")
         print("=" * 15)
-        print(f"Student ID   : {student['id']}")
-        print(f"Student Name : {student['name']}")
-        print(f"Student Age  : {student['age']}")
-        print(f"City         : {student['city']}")
-        print(f"Marks        : {student['marks']}")
-        print("-" * 40)
+
+        print_student(student)
     else:
         print(f"No records found for student ID: {student_id}")
         
@@ -42,9 +49,9 @@ def update_student(students):
     if student:
         print(f"Updating Student ID {student_id}")
         student["name"] = input("Enter new name: ")
-        student["age"] = int(input("Enter new age: "))
+        student["age"] = get_valid_student_age()
         student["city"] = input("Enter new city: ")
-        student["marks"] = float(input("Enter new marks: "))
+        student["marks"] = get_valid_student_marks()
         print("Student updated successfully!")
     else:
         print(f"No records found for student ID: {student_id}")
@@ -58,30 +65,63 @@ def delete_student(students):
     else:
         print(f"No records found for student ID: {student_id}")
 
-def view_students(students, student_ID=None): 
-    student = find_student(students, student_ID)
+def view_students(students):
+    
     if not students:
         print("STUDENT RECORDS NOT FOUND!")
-    else:
-        print("=" * 15)
-        print("STUDENT RECORDS")
-        print("=" * 15)
-        for i, student in enumerate(students, start=1):
-            print(f"Student ID   : {student['id']}")
-            print(f"Student Name : {student['name']}")
-            print(f"Student Age  : {student['age']}")
-            print(f"City         : {student['city']}")
-            print(f"Marks        : {student['marks']}")
-            print("-" * 40)
+        return
+
+    print("=" * 15)
+    print("STUDENT RECORDS")
+    print("=" * 15)
+
+    for student in students:
+        print_student(student)
 
 def sort_students(students):
-    while True:
-        try:
-            sorted_students = sorted(students, key=lambda student: student["id","name","marks","age","city"])
-        except:
-            if not students:
-                print("No students to sort.")
-        return
+
+    if not students:
+        print("No students to sort.")
+        return 
+    choice = input("""
+1. Sort by ID
+2. Sort by Name
+3. Sort by Age
+4. Sort by Marks
+5. sort by city
+Choose sorting option: """)
+
+    if choice == "1":
+        sorted_students = sorted(
+            students,
+            key=lambda student:student ["id"]
+        )
+    elif choice == "2":
+        sorted_students = sorted(
+            students,
+            key=lambda student:student ["name"]
+        )
+    elif choice == "3":
+        sorted_students = sorted(
+            students,
+            key=lambda student:student ["age"]
+        )
+    elif choice == "4":
+        sorted_students = sorted(
+            students,
+            key=lambda student:student ["marks"]
+        )
+    elif choice == "5":
+        sorted_students = sorted(
+            students,
+            key=lambda student:student ["city"]
+        )   
+    else:
+        print("Invalid sorting option.")
+    return
+
+    for student in sorted_students:
+        print_student(student)
 
 
        
