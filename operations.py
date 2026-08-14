@@ -82,7 +82,8 @@ def sort_students(students):
 
     if not students:
         print("No students to sort.")
-        return 
+        return
+
     choice = input("""
 1. Sort by ID
 2. Sort by Name
@@ -104,8 +105,8 @@ Choose sorting option: """)
     elif choice == "3":
         sorted_students = sorted(
             students,
-            key=lambda student:student ["age"]
-        )
+            key=lambda student:student ["age"])
+        
     elif choice == "4":
         sorted_students = sorted(
             students,
@@ -118,10 +119,9 @@ Choose sorting option: """)
         )   
     else:
         print("Invalid sorting option.")
-    return
-
+    
     for student in sorted_students:
-        print_student(student)
+        print(student)
 
 
        

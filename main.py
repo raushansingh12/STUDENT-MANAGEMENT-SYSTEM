@@ -4,7 +4,8 @@ import operations as o
 
 def main():
     while True:
-        choice = input("Choose a number between 1-7: ")
+        print(o)
+        choice = input("Choose a number between 1-7 ")
         if choice == '1':
             o.add_student()
         elif choice == '2':

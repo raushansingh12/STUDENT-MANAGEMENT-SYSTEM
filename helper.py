@@ -1,6 +1,6 @@
 def find_student(students, student_id):
     for student in students:
-        if str(student["id"]) == student_id:
+        if (student["id"]) == student_id:
             return student
     return None
     
