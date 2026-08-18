@@ -1,5 +1,5 @@
 from data import students, teachers
-import operations as o
+from operations import add_student, add_teacher, view_students, view_teachers, search_student, update_student, delete_student, update_teacher, delete_teacher, sort_students, school_summary
 
 
 def main():
@@ -25,27 +25,27 @@ def main():
         choice = input("Choose a number between 1-12: ")
 
         if choice == '1':
-            o.add_student()
+            add_student()
         elif choice == '2':
-            o.view_students(students)
+            view_students(students)
         elif choice == '3':
-            o.search_student(students)
+            search_student(students)
         elif choice == '4':
-            o.update_student(students)
+            update_student(students)
         elif choice == '5':
-            o.delete_student(students)
+            delete_student(students)
         elif choice == '6':
-            o.add_teacher()
+            add_teacher()
         elif choice == '7':
-            o.view_teachers(teachers)
+            view_teachers(teachers)
         elif choice == '8':
-            o.update_teacher(teachers)
+            update_teacher(teachers)
         elif choice == '9':
-            o.delete_teacher(teachers)
+            delete_teacher(teachers)
         elif choice == '10':
-            o.sort_students(students)
+            sort_students(students)
         elif choice == '11':
-            o.school_summary()
+            school_summary()
         elif choice == '12':
             print("Exiting the school management system.")
             break
